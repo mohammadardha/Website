@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Ardha — Remote Sensing & Geoinformatics Researcher</title>
+<meta name="description" content="Mohammad Ardha, researcher at the Research Center for Geoinformatics, BRIN. Remote sensing, InSAR land subsidence, GeoAI and coastal resilience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14212b; --muted:#5b6b78; --line:#e3e8ec; --bg:#fbfaf7;
+    --accent:#0f6e74; --accent-soft:#e3f1f1; --warm:#c46a2b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;background:rgba(251,250,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav .brand{font-family:Fraunces,serif;font-weight:700;font-size:20px;color:var(--ink)}
+  nav ul{display:flex;gap:22px;list-style:none;font-size:15px}
+  nav ul a{color:var(--muted)}
+  header{padding:88px 0 64px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-120px;top:-60px;width:460px;height:460px;border-radius:50%;
+    background:repeating-radial-gradient(circle,var(--accent-soft) 0 2px,transparent 2px 22px);opacity:.9;z-index:-1}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);font-weight:600}
+  h1{font-family:Fraunces,serif;font-size:clamp(40px,6vw,64px);line-height:1.05;margin:14px 0 18px;font-weight:700}
+  .lead{font-size:20px;color:var(--muted);max-width:640px}
+  .cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid var(--accent)}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn:hover{text-decoration:none;opacity:.9}
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-family:Fraunces,serif;font-size:32px;margin-bottom:24px;font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15.5px}
+  .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:99px;margin-bottom:10px}
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+  .facts{list-style:none;font-size:15.5px}
+  .facts li{padding:10px 0;border-bottom:1px solid var(--line)}
+  .facts span{display:block;color:var(--muted);font-size:13px}
+  .pubs li{margin:0 0 14px 20px;color:var(--muted)}
+  .pubs li strong{color:var(--ink);font-weight:500}
+  footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  @media(max-width:720px){nav ul{display:none}.about{grid-template-columns:1fr}header{padding:60px 0 40px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#">M. Ardha</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="eyebrow">Remote Sensing · Geoinformatics · GeoAI</div>
+  <h1>Mohammad Ardha</h1>
+  <p class="lead">Researcher at the Research Center for Geoinformatics, National Research and Innovation Agency (BRIN), Indonesia. I use satellite radar, optical imagery and AI to measure how land, cities and coastlines change.</p>
+  <div class="cta">
+    <a class="btn primary" href="#research">My research</a>
+    <a class="btn" href="#contact">Get in touch</a>
+  </div>
+</div></header>
+
+<section id="about"><div class="wrap about">
+  <div>
+    <h2>About</h2>
+    <p>My work sits where Earth observation meets real decisions: monitoring land subsidence along Java's north coast with InSAR, mapping flood and disaster impacts, and building geospatial platforms that make these data usable for government and communities.</p>
+    <p style="margin-top:14px">Before joining BRIN, I worked in the private sector as an aerial photography officer in the palm oil industry. Today I also supervise theses and review manuscripts in remote sensing and geoinformatics.</p>
+  </div>
+  <ul class="facts">
+    <li><span>Affiliation</span>Pusat Riset Geoinformatika (PRGI), OREI — BRIN</li>
+    <li><span>Based in</span>Jakarta, Indonesia</li>
+    <li><span>Focus</span>InSAR · GeoAI · Coastal resilience · Geoinformatics platforms</li>
+  </ul>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <h2>Research areas</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">InSAR</span><h3>Land subsidence monitoring</h3><p>PS-InSAR time series from Sentinel-1 to track sinking ground in Jakarta, Semarang and the Pantura coast.</p></div>
+    <div class="card"><span class="tag">Disaster</span><h3>Flood & damage mapping</h3><p>LiDAR-based flood inundation prediction and SAR change detection for rapid post-earthquake building damage assessment.</p></div>
+    <div class="card"><span class="tag">GeoAI</span><h3>AI for Earth observation</h3><p>Machine learning on satellite imagery for land cover, urban carbon dynamics and environmental change.</p></div>
+    <div class="card"><span class="tag">Coastal</span><h3>Coastal resilience</h3><p>Nature-based solutions, mangroves and subsidence-aware planning for vulnerable Indonesian coastlines.</p></div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card"><h3>GEOMIMO</h3><p>A national geoinformatics platform initiated in 2024 to integrate and serve geospatial data and analytics.</p></div>
+    <div class="card"><h3>North Java subsidence</h3><p>Long-term InSAR monitoring of land subsidence along Indonesia's northern Java coast.</p></div>
+    <div class="card"><h3>Urban carbon dynamics</h3><p>An integrated model of urban carbon dynamics, with Depok City as a case study.</p></div>
+  </div>
+</div></section>
+
+<section id="publications"><div class="wrap">
+  <h2>Selected publications</h2>
+  <ul class="pubs">
+    <li><strong>Land subsidence analysis in DKI Jakarta using Sentinel-1 InSAR.</strong> <!-- TODO: authors, journal, year, DOI --></li>
+    <li><strong>Flood inundation prediction using LiDAR data.</strong> <!-- TODO: authors, journal, year, DOI --></li>
+  </ul>
+  <p style="margin-top:18px;font-size:15px">Full list on <a href="#">Google Scholar</a> · <a href="#">ORCID</a> · <a href="#">SINTA</a></p>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p>Open to collaboration on remote sensing, InSAR and geospatial AI.</p>
+  <p style="margin-top:12px">Email: <a href="mailto:ardha@mohammadardha.ai.id">ardha@mohammadardha.ai.id</a></p>
+</div></section>
+
+<footer><div class="wrap">© 2026 Mohammad Ardha · mohammadardha.ai.id</div></footer>
+
+</body>
+</html>
