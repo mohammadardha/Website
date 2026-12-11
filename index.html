@@ -76,6 +76,15 @@
   .pub.hide{display:none}
   .more{margin-top:24px;text-align:center}
 
+  .app{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s;color:var(--ink)}
+  .app:hover{transform:translateY(-3px);box-shadow:0 10px 30px -18px rgba(19,32,41,.35);text-decoration:none}
+  .app .thumb{height:130px;position:relative;overflow:hidden}
+  .app .thumb svg{width:100%;height:100%;display:block}
+  .app .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .app h3{font-size:18px;line-height:1.3}
+  .app p{color:var(--muted);font-size:15px;flex:1}
+  .app .go{font-size:14px;font-weight:600;color:var(--accent);margin-top:6px}
+  .app .host{font-size:12.5px;color:var(--muted)}
   .contact{background:var(--ink);color:#e9eef1;border-radius:18px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
   .contact h2{color:#fff}
   .contact p{color:#b7c3cb;margin-top:6px}
@@ -102,6 +111,7 @@
     <li><a href="#about">About</a></li>
     <li><a href="#research">Research</a></li>
     <li><a href="#publications">Publications</a></li>
+    <li><a href="#apps">Apps</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -234,6 +244,27 @@
     </li>
   </ul>
   <div class="more"><a class="btn" href="https://scholar.google.com/citations?user=w-AVWDYAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener">See all publications on Google Scholar →</a></div>
+</div></section>
+
+<section id="apps"><div class="wrap">
+  <div class="sec-head"><div><div class="kicker">Apps</div><h2>Tools I've built</h2></div></div>
+  <div class="grid">
+    <a class="app" href="https://geomimo-prototype.brin.go.id/info-landsubsidence" target="_blank" rel="noopener">
+      <div class="thumb"><svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice"><rect width="400" height="130" fill="#0f3d40"/>
+        <g fill="none" stroke-width="10" opacity=".85"><circle cx="230" cy="70" r="20" stroke="#f2c14e"/><circle cx="230" cy="70" r="40" stroke="#e98a3c"/><circle cx="230" cy="70" r="60" stroke="#d04e4e"/><circle cx="230" cy="70" r="80" stroke="#7b4bb5"/><circle cx="230" cy="70" r="100" stroke="#3a7bd5"/><circle cx="230" cy="70" r="120" stroke="#2fa88a"/></g></svg></div>
+      <div class="body"><span class="tag" style="align-self:flex-start">InSAR · GEOMIMO</span><h3>Land Subsidence Info</h3>
+      <p>Interactive land subsidence information on the GEOMIMO geoinformatics platform (BRIN), built from satellite radar monitoring.</p>
+      <span class="host">geomimo-prototype.brin.go.id</span><span class="go">Open app →</span></div>
+    </a>
+    <a class="app" href="https://ee-geomimo.projects.earthengine.app/view/rthapps" target="_blank" rel="noopener">
+      <div class="thumb"><svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice"><rect width="400" height="130" fill="#e7efe4"/>
+        <g fill="#cfd8cc"><rect x="20" y="15" width="70" height="45"/><rect x="100" y="15" width="50" height="45"/><rect x="250" y="70" width="60" height="45"/><rect x="320" y="15" width="65" height="100"/><rect x="20" y="70" width="40" height="45"/></g>
+        <g fill="#3f9a5b"><rect x="160" y="15" width="80" height="100" rx="6"/><rect x="70" y="70" width="80" height="45" rx="6" opacity=".8"/><rect x="250" y="15" width="60" height="45" rx="6" opacity=".7"/></g></svg></div>
+      <div class="body"><span class="tag" style="align-self:flex-start">Earth Engine</span><h3>RTH Apps</h3>
+      <p>Google Earth Engine app for mapping and monitoring urban green open space (Ruang Terbuka Hijau).</p>
+      <span class="host">earthengine.app</span><span class="go">Open app →</span></div>
+    </a>
+  </div>
 </div></section>
 
 <section id="projects"><div class="wrap">
