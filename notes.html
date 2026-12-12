@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes — Mohammad Ardha</title>
+<meta name="description" content="Dated lab notes by Mohammad Ardha on Earth Engine, Python and agent-assisted remote sensing workflows.">
+<meta property="og:title" content="Notes — Mohammad Ardha">
+<meta property="og:description" content="Dated lab notes on Earth Engine, Python and agent-assisted remote sensing workflows.">
+<meta property="og:url" content="https://mohammadardha.ai.id/notes.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .page-head{padding:56px 0 34px;border-bottom:1px solid var(--line);margin-bottom:34px}
+  .page-head h1{font-family:Fraunces,serif;font-size:44px;line-height:1.12;letter-spacing:-.01em;margin:10px 0 12px}
+  .page-head p{color:var(--muted);max-width:660px;font-size:17.5px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .rule{margin-top:18px;font-size:14.5px;color:var(--muted);border-left:2px solid var(--line);padding-left:14px}
+  .notes{list-style:none;margin:0 0 80px;padding:0;max-width:760px}
+  .notes li{display:grid;grid-template-columns:118px 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .notes li:first-child{border-top:1px solid var(--line)}
+  .notes .when{font-size:13px;color:var(--muted);padding-top:5px;font-variant-numeric:tabular-nums}
+  .notes h3{font-family:Fraunces,serif;font-size:23px;line-height:1.25;margin:0 0 10px}
+  .notes p{margin:0 0 12px;font-size:16px;line-height:1.62;color:#333}
+  .notes .tagsline{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+  .notes .tag{font-size:12px;font-weight:600;color:var(--accent);background:var(--soft);padding:3px 10px;border-radius:99px}
+  @media(max-width:640px){
+    .notes li{grid-template-columns:1fr;gap:8px}
+    .page-head h1{font-size:34px}
+  }
+</style>
+</head>
+<body><nav><div class="wrap">
+  <a class="brand" href="/">M. Ardha</a>
+  <ul>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#research">Research</a></li>
+    <li><a href="/publications.html">Publications</a></li>
+    <li><a href="/#apps">Apps</a></li>
+    <li><a href="/projects.html">Projects</a></li>
+    <li><a href="/notes.html">Notes</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<header class="page-head"><div class="wrap">
+  <div class="eyebrow">Notes</div>
+  <h1>Lab notes</h1>
+  <p>Dated notes from work in progress: Earth Engine and Python pipelines, and what happens when I put an agent in the loop. I keep them to record what actually ran, including the parts that did not work.</p>
+  <p class="rule">A number appears here only when I can reproduce it. Otherwise these entries are status, not results.</p>
+</div></header>
+
+<main><div class="wrap">
+<ol class="notes">
+
+  <li>
+    <div class="when">12 Dec 2026</div>
+    <div class="what">
+      <h3>Starting point: agent-assisted Earth Engine</h3>
+      <p>Most of my Earth Engine work now happens in Python rather than the code editor, which makes an agent plausible in the loop: describe the task, let it write the script, run it, read the error, try again. That loop is easy to demo and hard to trust.</p>
+      <p>The failure mode is not a crash. A script can run end to end and still be wrong — wrong band, wrong date filter, a cloud mask that quietly removes the wet season. So the next step is not a better prompt, it is a validation harness.</p>
+      <p><strong>Next:</strong> one classification task against a baseline I wrote by hand, then compare the agent's output with it pixel by pixel. Until I can measure that difference, there is nothing here worth claiming.</p>
+      <div class="tagsline"><span class="tag">Earth Engine</span><span class="tag">Python</span><span class="tag">Agents</span></div>
+    </div>
+  </li>
+
+</ol>
+</div></main>
+
+<footer><div class="wrap"><span>© 2026 Mohammad Ardha</span><span>mohammadardha.ai.id</span></div></footer>
+</body>
+</html>
