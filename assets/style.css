@@ -60,6 +60,7 @@
   .pub .au b{color:var(--ink);font-weight:600}
   .pub .ve{font-size:14px;color:var(--muted);font-style:italic;margin-top:2px}
   .pub .tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+  .tag.warn{color:#8a5a20;background:#f6ecdd}
   .pub.hide{display:none}
   .more{margin-top:24px;text-align:center}
 
