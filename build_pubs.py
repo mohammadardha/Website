@@ -172,7 +172,7 @@ def pub_entry(w, datat):
     doi = w.get("doi")
     oa = (w.get("open_access") or {}).get("oa_url")
     title = html.escape(titlecase_smart(w["title"] or "Untitled"))
-    link = doi or oa
+    link = doi or w.get("landing_url") or oa
     ti = (f'<a href="{html.escape(link)}" target="_blank" rel="noopener">{title}</a>'
           if link else title)
     tags = [f'<span class="tag type">{TYPE_LABEL.get(w["type"], w["type"])}</span>']
@@ -216,7 +216,7 @@ TOPIC = {
 # ---- Scopus coverage: verified against the Scopus Source List (Oct 2026)
 SCOPUS_PENDING = {"10.1007/s00704-026-06455-w"}          # in a Scopus journal, published 2026, indexation lag
 NOT_IN_SCOPUS = {"10.1007/978-3-030-93258-9_10"}         # Springer book chapter, not in Book Citation Index
-NOT_IN_SCOPUS_TITLES = ("utilization of spot 6/7",)      # IJReSES 2025, no DOI
+NOT_IN_SCOPUS_TITLES = ("utilization of spot 6/7", "land use/cover change on potential loss of sumatran tigers")      # IJReSES 2025, no DOI
 
 def scopus_flag(w):
     doi = (w.get("doi") or "").lower().replace("https://doi.org/", "")

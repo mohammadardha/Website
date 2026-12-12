@@ -135,7 +135,7 @@ pubs = [
 ]
 for i, (t, v) in enumerate(pubs, 1):
     story.append(pub(i, t, v))
-story.append(Paragraph("Full list — 30 works: mohammadardha.ai.id/publications.html", SMALL))
+story.append(Paragraph("Full list — 31 works: mohammadardha.ai.id/publications.html", SMALL))
 
 doc.build(story)
 
