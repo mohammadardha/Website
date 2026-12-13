@@ -18,7 +18,7 @@ RULE = colors.HexColor("#d8e3e3")
 PW, PH = A4
 M = 15 * mm
 
-S = float(os.environ.get("S", "1.36"))
+S = float(os.environ.get("S", "1.33"))
 
 def st(name, size, leading=None, color=INK, space_before=0, space_after=0,
        font="Helvetica", align=0):
@@ -117,7 +117,7 @@ story.append(Paragraph("<b>Researcher</b> — Geoinformatics Research Center, BR
 story.append(Paragraph("<b>Aerial photography officer</b> — palm oil industry, private sector (before BRIN)", ITEM))
 
 story += h2("Award")
-story.append(Paragraph("<b>Best Researcher</b> — Geoinformatics Research Center (PRGI), National Research and Innovation Agency (BRIN), 2025", ITEM))
+story.append(Paragraph("<b>Best Researcher</b> — Geoinformatics Research Center (PRGI), National Research and Innovation Agency (BRIN), 2025; center-wide award and Best Researcher of the Geoanalysis research group", ITEM))
 
 story += h2("Research metrics")
 story.append(Paragraph(
