@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Generate publications.html and projects.html for mohammadardha.ai.id from OpenAlex data."""
-import json, html, re, pathlib
+import json, html, os, re, pathlib
 
-SITE = pathlib.Path("/home/ubuntu/site-work")
-works = json.load(open("/home/ubuntu/.hermes/cache/scratch/works.json"))
+SITE = pathlib.Path(__file__).resolve().parent
+works = json.load(open(os.environ.get("WORKS_JSON", "/home/ubuntu/.hermes/cache/scratch/works.json")))
 
 NAV = """<nav><div class="wrap">
   <a class="brand" href="/">M. Ardha</a>
   <ul>
     <li><a href="/#about">About</a></li>
     <li><a href="/#research">Research</a></li>
-    <li><a href="/publications.html">Publications</a></li>
+    <li><a href="/publications.html" aria-current="page">Publications</a></li>
     <li><a href="/#apps">Apps</a></li>
     <li><a href="/projects.html">Projects</a></li>
     <li><a href="/notes.html">Notes</a></li>
@@ -30,9 +30,17 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://mohammadardha.ai.id/{path}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://mohammadardha.ai.id/{path}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohammad Ardha">
+<meta property="og:image" content="https://mohammadardha.ai.id/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   .page-head{{padding:56px 0 34px;border-bottom:1px solid var(--line);margin-bottom:34px}}
   .page-head h1{{font-family:Fraunces,serif;font-size:44px;line-height:1.12;letter-spacing:-.01em;margin:10px 0 12px}}
@@ -46,13 +54,10 @@ HEAD = """<!DOCTYPE html>
   .toolbar input,.toolbar select{{font:inherit;font-size:14.5px;padding:9px 13px;border-radius:9px;
     border:1px solid var(--line);background:var(--card);color:var(--ink)}}
   .toolbar input{{flex:1;min-width:220px}}
-  .toolbar input:focus,.toolbar select:focus{{outline:2px solid var(--soft);border-color:var(--accent)}}
+  .toolbar input:focus,.toolbar select:focus{{border-color:var(--accent)}}
   .count{{font-size:14px;color:var(--muted);margin-bottom:14px}}
   .pub .ve{{margin-top:2px}}
   .pub .tags{{margin-top:9px}}
-  .pub .tag.type{{background:var(--card);border:1px solid var(--line);color:var(--muted)}}
-  .pub .tag.cite{{background:#fdf3e9;color:var(--warm)}}
-  .pub .tag.oa{{background:#eaf5ec;color:#2f7a43}}
   .top{{padding:20px 0 0}}
   .case{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;margin-bottom:26px}}
   .case .fig{{height:190px;background:#0f3d40;position:relative}}
@@ -173,7 +178,7 @@ def pub_entry(w, datat):
     oa = (w.get("open_access") or {}).get("oa_url")
     title = html.escape(titlecase_smart(w["title"] or "Untitled"))
     link = doi or w.get("landing_url") or oa
-    ti = (f'<a href="{html.escape(link)}" target="_blank" rel="noopener">{title}</a>'
+    ti = (f'<a href="{html.escape(link)}" target="_blank" rel="noopener noreferrer">{title}</a>'
           if link else title)
     tags = [f'<span class="tag type">{TYPE_LABEL.get(w["type"], w["type"])}</span>']
     if w.get("cited_by_count"):
@@ -185,7 +190,7 @@ def pub_entry(w, datat):
     elif fl == "pending":
         tags.append('<span class="tag warn">Scopus indexing pending</span>')
     if oa:
-        tags.append(f'<a class="tag oa" href="{html.escape(oa)}" target="_blank" rel="noopener">Open access ↗</a>')
+        tags.append(f'<a class="tag oa" href="{html.escape(oa)}" target="_blank" rel="noopener noreferrer">Open access ↗</a>')
     text = ((w["title"] or "") + " " + (venue(w) or "") + " " + str(w.get("publication_year") or "")).lower()
     cls = " ".join(datat)
     return f"""    <li class="pub" data-t="{cls}" data-type="{w['type']}" data-y="{w.get('publication_year') or ''}" data-q="{html.escape(text)}">
@@ -272,34 +277,15 @@ pubs = HEAD.format(
       <option value="geoai">GeoAI &amp; automation</option>
     </select>
   </div>
-  <div class="count" id="count"></div>
+  <div class="count" id="count" aria-live="polite"></div>
   <ul class="pubs" id="list">
 {entries}
   </ul>
-  <div class="more"><a class="btn" href="https://scholar.google.com/citations?user=w-AVWDYAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener">Google Scholar →</a> <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=57214826501" target="_blank" rel="noopener">Scopus profile →</a> <a class="btn" href="https://orcid.org/0009-0008-8562-9225" target="_blank" rel="noopener">ORCID →</a></div>
+  <div class="more"><a class="btn" href="https://scholar.google.com/citations?user=w-AVWDYAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener noreferrer">Google Scholar →</a> <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=57214826501" target="_blank" rel="noopener noreferrer">Scopus profile →</a> <a class="btn" href="https://orcid.org/0009-0008-8562-9225" target="_blank" rel="noopener noreferrer">ORCID →</a></div>
 </div></main>
 {FOOT}
 
-<script>
-(function(){{
-  var q=document.getElementById('q'), f=document.getElementById('f'), t=document.getElementById('t');
-  var items=[].slice.call(document.querySelectorAll('.pub')), out=document.getElementById('count');
-  function apply(){{
-    var term=q.value.trim().toLowerCase(), type=f.value, topic=t.value, shown=0;
-    items.forEach(function(el){{
-      var okTerm = !term || el.dataset.q.indexOf(term)>-1;
-      var okType = type==='all' || el.dataset.type===type;
-      var okTopic = topic==='all' || el.dataset.t.indexOf(topic)>-1;
-      var show = okTerm && okType && okTopic;
-      el.classList.toggle('hide', !show);
-      if(show) shown++;
-    }});
-    out.textContent = shown + (shown===1?' publication':' publications') + ' shown';
-  }}
-  q.addEventListener('input', apply); f.addEventListener('change', apply); t.addEventListener('change', apply);
-  apply();
-}})();
-</script>
+<script src="/assets/pubs.js" defer></script>
 </body>
 </html>
 """

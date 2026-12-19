@@ -2,7 +2,7 @@
 """Generate projects.html — map-first case studies grounded in the published abstracts."""
 import pathlib, importlib.util, sys
 
-SITE = pathlib.Path("/home/ubuntu/site-work")
+SITE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(SITE))
 spec = importlib.util.spec_from_file_location("bp", SITE / "build_pubs.py")
 
@@ -13,7 +13,7 @@ NAV = """<nav><div class="wrap">
     <li><a href="/#research">Research</a></li>
     <li><a href="/publications.html">Publications</a></li>
     <li><a href="/#apps">Apps</a></li>
-    <li><a href="/projects.html">Projects</a></li>
+    <li><a href="/projects.html" aria-current="page">Projects</a></li>
     <li><a href="/notes.html">Notes</a></li>
     <li><a href="/#contact">Contact</a></li>
   </ul>
@@ -53,15 +53,23 @@ HEAD = f"""<!DOCTYPE html>
 <meta property="og:title" content="Projects — Mohammad Ardha">
 <meta property="og:description" content="InSAR land subsidence, coastal inundation, burned area and landslide monitoring case studies.">
 <meta property="og:url" content="https://mohammadardha.ai.id/projects.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://mohammadardha.ai.id/projects.html">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohammad Ardha">
+<meta property="og:image" content="https://mohammadardha.ai.id/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>{CSS}</style>
 </head>
 <body>"""
 
 # ---------- figures (schematic, hand-drawn SVG) ----------
-FIG_JKT = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice">
+FIG_JKT = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <rect width="800" height="210" fill="#0b2f33"/>
   <path d="M0 128 C 90 120, 170 138, 260 126 S 420 112, 560 122 L800 118 L800 210 L0 210Z" fill="#08262a"/>
   <g fill="none" stroke="#f2c14e" stroke-width="1.8" opacity=".85">
@@ -75,7 +83,7 @@ FIG_JKT = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice">
   </g>
 </svg>"""
 
-FIG_JAVA = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice">
+FIG_JAVA = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <rect width="800" height="210" fill="#0b2f33"/>
   <path d="M20 120 C 140 92, 260 108, 380 84 S 560 70, 700 96" fill="none" stroke="#1d5a60" stroke-width="24" stroke-linecap="round"/>
   <g font-family="Inter,sans-serif" font-size="11.5">
@@ -89,7 +97,7 @@ FIG_JAVA = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice">
   </g>
 </svg>"""
 
-FIG_PANTURA = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice">
+FIG_PANTURA = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <rect width="800" height="210" fill="#0b2f33"/>
   <path d="M0 88 C 200 72, 420 96, 800 80 L800 210 L0 210Z" fill="#134c52"/>
   <path d="M0 152 C 240 136, 480 158, 800 142" fill="none" stroke="#f2c14e" stroke-width="2.5" stroke-dasharray="7 7" opacity=".85"/>
@@ -103,7 +111,7 @@ FIG_PANTURA = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice"
   <g font-family="Inter,sans-serif" font-size="12.5" fill="#f2c14e"><text x="20" y="172">the 0 m MSL line, projected to 2031</text></g>
 </svg>"""
 
-FIG_LIDAR = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice">
+FIG_LIDAR = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <rect width="800" height="210" fill="#0b2f33"/>
   <path d="M30 150 C 130 120, 190 138, 270 112 S 410 96, 490 122" fill="none" stroke="#2fa88a" stroke-width="1.6" opacity=".8"/>
   <g fill="#f2c14e" opacity=".92"><rect x="120" y="150" width="190" height="42" rx="4"/></g>
@@ -115,7 +123,7 @@ FIG_LIDAR = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice">
   </g>
 </svg>"""
 
-FIG_FIRE = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice">
+FIG_FIRE = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <rect width="800" height="210" fill="#241c16"/>
   <path d="M0 210 L0 132 L110 116 L220 136 L330 108 L440 130 L550 112 L660 132 L800 116 L800 210Z" fill="#3f6b42"/>
   <g opacity=".95"><ellipse cx="270" cy="118" rx="110" ry="30" fill="#c46a2b"/><ellipse cx="270" cy="114" rx="70" ry="18" fill="#e08a3c"/><ellipse cx="270" cy="111" rx="34" ry="9" fill="#f2c14e"/></g>
@@ -127,7 +135,7 @@ FIG_FIRE = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice">
   </g>
 </svg>"""
 
-FIG_LANDSLIDE = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice">
+FIG_LANDSLIDE = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <rect width="800" height="210" fill="#0b2f33"/>
   <path d="M20 168 L110 96 L200 148 L290 74 L390 140 L480 92 L580 148 L660 110" fill="none" stroke="#2fa88a" stroke-width="1.6" opacity=".6"/>
   <g fill="#f2c14e" opacity=".9"><circle cx="200" cy="148" r="5.5"/><circle cx="390" cy="140" r="5.5"/><circle cx="580" cy="148" r="5.5"/></g>
@@ -221,9 +229,9 @@ CASES = [
 
 
 def render_case(c):
-    links = f'<a class="btn" href="{c["doi"]}" target="_blank" rel="noopener">Read the paper →</a>'
+    links = f'<a class="btn" href="{c["doi"]}" target="_blank" rel="noopener noreferrer">Read the paper →</a>'
     if c.get("pdf"):
-        links += f' <a class="btn" href="{c["pdf"]}" target="_blank" rel="noopener">PDF ↗</a>'
+        links += f' <a class="btn" href="{c["pdf"]}" target="_blank" rel="noopener noreferrer">PDF ↗</a>'
     bullets = "\n        ".join(f"<li>{b}</li>" for b in c["bullets"])
     return f"""  <article class="case">
     <div class="fig">{c['fig']}<div class="cap">{c['cap']} · not the original figure</div></div>
