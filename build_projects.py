@@ -66,7 +66,9 @@ HEAD = f"""<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <style>{CSS}</style>
 </head>
-<body>"""
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+"""
 
 # ---------- figures (schematic, hand-drawn SVG) ----------
 FIG_JKT = """<svg viewBox="0 0 800 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -158,7 +160,7 @@ CASES = [
             "Implication: one-track InSAR maps can mislead urban planning, and groundwater policy needs site-specific geodetic design.",
         ],
         doi="https://doi.org/10.1080/10106049.2024.2364726",
-        pdf="https://www.tandfonline.com/doi/pdf/10.1080/10106049.2024.2364726?needAccess=true",
+        pdf=None,
     ),
     dict(
         tag="MT-InSAR · Island scale", year="2025", fig=FIG_JAVA, cap="schematic",
@@ -222,8 +224,8 @@ CASES = [
             "The system is <b>in operational use</b> and measurably faster than the manual workflow it replaced.",
             "A template for turning research products into routine agency output without new satellite infrastructure.",
         ],
-        doi="https://doi.org/10.30536/j.ijreses.2023.v20.a3836",
-        pdf="https://jurnal.lapan.go.id/index.php/ijreses/article/download/3836/2884",
+        doi="https://ejournal.brin.go.id/ijreses/article/view/13705",
+        pdf="https://ejournal.brin.go.id/ijreses/article/download/13705/10661",
     ),
 ]
 
@@ -254,7 +256,7 @@ body = HEAD + NAV + """
   <p>Six pieces of work I keep coming back to, written as problem → method → finding. Each one links to the peer-reviewed record, so the numbers can be checked at the source.</p>
 </div></header>
 
-<main><div class="wrap">
+<main id="main"><div class="wrap">
   <div class="note">Figures below are schematics drawn for this page, not the published maps. Open the paper for the original figures.</div>
 """ + "\n".join(render_case(c) for c in CASES) + """
   <div class="more" style="text-align:center;margin:10px 0 40px"><a class="btn" href="/publications.html">All publications →</a></div>

@@ -29,7 +29,7 @@
   .notes li{display:grid;grid-template-columns:118px 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--line)}
   .notes li:first-child{border-top:1px solid var(--line)}
   .notes .when{font-size:13px;color:var(--muted);padding-top:5px;font-variant-numeric:tabular-nums}
-  .notes h3{font-family:Fraunces,serif;font-size:23px;line-height:1.25;margin:0 0 10px}
+  .notes h2{font-family:Fraunces,serif;font-size:23px;line-height:1.25;margin:0 0 10px}
   .notes p{margin:0 0 12px;font-size:16px;line-height:1.62;color:var(--ink)}
   .notes .tagsline{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
   .notes .tag{font-size:12px;font-weight:600;color:var(--accent);background:var(--soft);padding:3px 10px;border-radius:99px}
@@ -39,7 +39,9 @@
   }
 </style>
 </head>
-<body><nav><div class="wrap">
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav><div class="wrap">
   <a class="brand" href="/">M. Ardha</a>
   <ul>
     <li><a href="/#about">About</a></li>
@@ -59,13 +61,13 @@
   <p class="rule">A number appears here only when I can reproduce it. Otherwise these entries are status, not results.</p>
 </div></header>
 
-<main><div class="wrap">
+<main id="main"><div class="wrap">
 <ol class="notes">
 
   <li>
     <div class="when">12 Dec 2026</div>
     <div class="what">
-      <h3>Starting point: agent-assisted Earth Engine</h3>
+      <h2>Starting point: agent-assisted Earth Engine</h2>
       <p>Most of my Earth Engine work now happens in Python rather than the code editor, which makes an agent plausible in the loop: describe the task, let it write the script, run it, read the error, try again. That loop is easy to demo and hard to trust.</p>
       <p>The failure mode is not a crash. A script can run end to end and still be wrong — wrong band, wrong date filter, a cloud mask that quietly removes the wet season. So the next step is not a better prompt, it is a validation harness.</p>
       <p><strong>Next:</strong> one classification task against a baseline I wrote by hand, then compare the agent's output with it pixel by pixel. Until I can measure that difference, there is nothing here worth claiming.</p>

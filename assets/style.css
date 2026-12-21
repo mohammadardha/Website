@@ -4,7 +4,7 @@
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
     --ink:#132029; --muted:#5a6a76; --line:#e2e7eb; --bg:#fbfaf7; --card:#fff;
-    --accent:#0f6e74; --accent-2:#0a4f54; --soft:#e2f0f0; --warm:#c46a2b;
+    --accent:#0f6e74; --accent-2:#0a4f54; --soft:#e2f0f0; --warm:#9e4f16;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -58,8 +58,8 @@
   .pubs{list-style:none;display:grid;gap:12px}
   .pub{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
   .pub .yr{font-family:Fraunces,serif;font-size:22px;font-weight:700;color:var(--accent);line-height:1.2}
-  .pub h3{font-size:16.5px;font-weight:600;line-height:1.4;margin-bottom:4px}
-  .pub h3 a{color:var(--ink)}
+  .pub h2{font-size:16.5px;font-weight:600;line-height:1.4;margin-bottom:4px}
+  .pub h2 a{color:var(--ink)}
   .pub .au{font-size:14.5px;color:var(--muted)}
   .pub .au b{color:var(--ink);font-weight:600}
   .pub .ve{font-size:14px;color:var(--muted);font-style:italic;margin-top:2px}

@@ -18,7 +18,7 @@ RULE = colors.HexColor("#d8e3e3")
 PW, PH = A4
 M = 15 * mm
 
-S = float(os.environ.get("S", "1.33"))
+S = float(os.environ.get("S", "1.30"))
 
 def st(name, size, leading=None, color=INK, space_before=0, space_after=0,
        font="Helvetica", align=0):
@@ -89,13 +89,13 @@ story = []
 story.append(Paragraph("Mohammad Ardha, S.Si", NAME))
 story.append(Paragraph("Remote sensing and geoinformatics researcher", ROLE))
 story.append(Paragraph(
-    "Geoinformatics Research Center, National Research and Innovation Agency (BRIN), Cibinong, Indonesia<br/>"
+    "Research Center for Geoinformatics (PRGI), National Research and Innovation Agency (BRIN), Cibinong, Indonesia<br/>"
     "mohammad.ardha@brin.go.id &nbsp;·&nbsp; mohammadardha.ai.id<br/>"
     "ORCID 0009-0008-8562-9225 &nbsp;·&nbsp; Scopus 57214826501 &nbsp;·&nbsp; Google Scholar", CONTACT))
 
 story += h2("Profile")
 story.append(Paragraph(
-    "Researcher at the Geoinformatics Research Center of BRIN. My work measures change from space: "
+    "Researcher at the Research Center for Geoinformatics (PRGI) of BRIN. My work measures change from space: "
     "land subsidence in Jakarta and along Java's north coast with Sentinel-1 InSAR, flood and fire "
     "mapping, land cover change and food security, and Earth Engine applications that put these "
     "results in front of planners and local agencies.", BODY))
@@ -113,11 +113,11 @@ story += h2("Education")
 story.append(Paragraph("<b>S-1 (BSc) Geography</b> — Gadjah Mada University (UGM), Yogyakarta", ITEM))
 
 story += h2("Professional experience")
-story.append(Paragraph("<b>Researcher</b> — Geoinformatics Research Center, BRIN (current)", ITEM))
+story.append(Paragraph("<b>Researcher</b> — Research Center for Geoinformatics (PRGI), BRIN (current)", ITEM))
 story.append(Paragraph("<b>Aerial photography officer</b> — palm oil industry, private sector (before BRIN)", ITEM))
 
 story += h2("Award")
-story.append(Paragraph("<b>Best Researcher</b> — Geoinformatics Research Center (PRGI), National Research and Innovation Agency (BRIN), 2025; center-wide award and Best Researcher of the Geoanalysis research group", ITEM))
+story.append(Paragraph("<b>Best Researcher</b> — Research Center for Geoinformatics (PRGI), National Research and Innovation Agency (BRIN), 2025; center-wide award and Best Researcher of the Geoanalysis research group", ITEM))
 
 story += h2("Research metrics")
 story.append(Paragraph(
@@ -132,7 +132,7 @@ pubs = [
      "in Indonesia. <i>Land</i>, 2023. doi:10.3390/land12051043", "39 citations"),
     ("Technical and policy analysis: time series of land subsidence for the evaluation of the Jakarta groundwater-free "
      "zone. <i>Urban Science</i>, 2025. doi:10.3390/urbansci9030067", "17 citations"),
-    ("Flood inundation prediction model related to land subsidence with LiDAR in North Coastal Jakarta. 2024.", ""),
+    ("Flood inundation prediction model related to land subsidence with LiDAR in North Coastal Jakarta. <i>Geoinformation Science Symposium (GSS) 61</i>, 2024. doi:10.1117/12.3009685", ""),
     ("Flood vulnerability analysis using multi-sensor satellite imagery-based on multi-parameter to support national "
      "urban flood resilience program. Springer, 2025. doi:10.1007/978-3-031-82311-4_20", ""),
 ]

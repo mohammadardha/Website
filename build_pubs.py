@@ -71,7 +71,9 @@ HEAD = """<!DOCTYPE html>
   @media(max-width:700px){{.page-head h1{{font-size:32px}}.case .in{{padding:22px}}}}
 </style>
 </head>
-<body>"""
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+"""
 
 
 PROPER = {"indonesia", "indonesian", "java", "jakarta", "sumatra", "kalimantan", "sulawesi", "bali",
@@ -189,13 +191,13 @@ def pub_entry(w, datat):
         tags.append('<span class="tag warn">Not in Scopus</span>')
     elif fl == "pending":
         tags.append('<span class="tag warn">Scopus indexing pending</span>')
-    if oa:
+    if oa and "needaccess=true" not in oa.lower() and oa != link:
         tags.append(f'<a class="tag oa" href="{html.escape(oa)}" target="_blank" rel="noopener noreferrer">Open access ↗</a>')
     text = ((w["title"] or "") + " " + (venue(w) or "") + " " + str(w.get("publication_year") or "")).lower()
     cls = " ".join(datat)
     return f"""    <li class="pub" data-t="{cls}" data-type="{w['type']}" data-y="{w.get('publication_year') or ''}" data-q="{html.escape(text)}">
       <div class="yr">{w.get('publication_year') or '—'}</div>
-      <div><h3>{ti}</h3>
+      <div><h2>{ti}</h2>
       <div class="au">{short_authors(w)}</div>
       <div class="ve">{html.escape(venue(w))}</div>
       <div class="tags">{''.join(tags)}</div></div>
@@ -250,7 +252,7 @@ pubs = HEAD.format(
 <header class="page-head"><div class="wrap">
   <div class="eyebrow">Publications</div>
   <h1>All publications</h1>
-  <p>Peer-reviewed journal articles, conference papers and book chapters on InSAR land subsidence, multisensor remote sensing, hazards and GeoAI. Compiled from OpenAlex, with every entry linked to its publisher record.</p>
+  <p>Peer-reviewed journal articles, conference papers and book chapters on InSAR land subsidence, multisensor remote sensing, hazards and GeoAI. Compiled from OpenAlex, with each entry linked to its publisher record or an open-access copy.</p>
   <div class="stats">
     <div>27<span>Scopus documents</span></div>
     <div>150<span>Citations</span></div>
@@ -260,7 +262,7 @@ pubs = HEAD.format(
   <p class="stats-src">Scopus author profile 57214826501, checked 12 December 2026. This page lists {len(works)} works: 27 are indexed by Scopus, {len(works) - 27} are not (marked below). Google Scholar reports {242} citations and h-index 10 for the same profile. Citation counts on individual entries come from OpenAlex.</p>
 </div></header>
 
-<main><div class="wrap">
+<main id="main"><div class="wrap">
   <div class="toolbar">
     <input id="q" type="search" placeholder="Search title, journal or year…" aria-label="Search publications">
     <select id="f" aria-label="Filter by type">
@@ -281,7 +283,7 @@ pubs = HEAD.format(
   <ul class="pubs" id="list">
 {entries}
   </ul>
-  <div class="more"><a class="btn" href="https://scholar.google.com/citations?user=w-AVWDYAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener noreferrer">Google Scholar →</a> <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=57214826501" target="_blank" rel="noopener noreferrer">Scopus profile →</a> <a class="btn" href="https://orcid.org/0009-0008-8562-9225" target="_blank" rel="noopener noreferrer">ORCID →</a></div>
+  <div class="more"><a class="btn" href="https://scholar.google.com/citations?user=w-AVWDYAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener noreferrer">Google Scholar →</a> <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=57214826501" target="_blank" rel="noopener noreferrer">Scopus profile →</a> <a class="btn" href="https://orcid.org/0009-0008-8562-9225" target="_blank" rel="noopener noreferrer">ORCID →</a></div>
 </div></main>
 {FOOT}
 
