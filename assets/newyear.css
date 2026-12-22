@@ -1,0 +1,202 @@
+/* Temporary New Year 2027 theme — remove the <link> and body class "ny" to disable. */
+
+body.ny{
+  --accent:#8a6420;
+  --accent-2:#6f4d17;
+  --soft:#f6ecd6;
+  --warm:#8a6420;
+}
+
+body.ny .ny-banner{
+  position:relative;
+  overflow:hidden;
+  overflow-x:hidden;
+  background:
+    radial-gradient(60% 140% at 18% 0%,rgba(217,185,106,.16),transparent 70%),
+    radial-gradient(45% 120% at 84% 100%,rgba(247,236,212,.10),transparent 70%),
+    linear-gradient(180deg,#0b2f33,#1b5446);
+  border-bottom:1px solid #d9b96a;
+  padding:10px 0;
+  color:#f7ecd4;
+}
+
+body.ny .ny-inner{
+  display:flex;
+  align-items:center;
+}
+
+body.ny .ny-text{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 16px;
+}
+
+body.ny .ny-title{
+  font-family:Fraunces,serif;
+  font-size:21px;
+  font-weight:700;
+  line-height:1.2;
+  letter-spacing:-.01em;
+  color:#f7ecd4;
+}
+
+body.ny .ny-sub{
+  font-size:14px;
+  line-height:1.45;
+  color:rgba(247,236,212,.82);
+}
+
+body.ny .ny-confetti{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+
+body.ny .ny-confetti i{
+  position:absolute;
+  top:-10px;
+  display:block;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#d9b96a;
+  opacity:.8;
+  pointer-events:none;
+  animation:ny-fall 7.5s linear infinite;
+  will-change:transform,opacity;
+}
+
+body.ny .ny-confetti i:nth-child(3n){
+  width:5px;
+  height:8px;
+  border-radius:1.5px;
+  background:#f7ecd4;
+}
+
+body.ny .ny-confetti i:nth-child(4n){
+  width:5px;
+  height:5px;
+  background:#e8cf8b;
+}
+
+body.ny .ny-confetti i:nth-child(5n){
+  width:4px;
+  height:7px;
+  border-radius:1px;
+  background:#d9b96a;
+}
+
+body.ny .ny-confetti i:nth-child(1){left:4%;animation-duration:6.4s;animation-delay:-1.2s}
+body.ny .ny-confetti i:nth-child(2){left:11%;animation-duration:8.2s;animation-delay:-4.5s}
+body.ny .ny-confetti i:nth-child(3){left:18%;animation-duration:7.1s;animation-delay:-2.8s}
+body.ny .ny-confetti i:nth-child(4){left:25%;animation-duration:8.8s;animation-delay:-6.1s}
+body.ny .ny-confetti i:nth-child(5){left:33%;animation-duration:6.7s;animation-delay:-0.9s}
+body.ny .ny-confetti i:nth-child(6){left:41%;animation-duration:7.9s;animation-delay:-3.7s}
+body.ny .ny-confetti i:nth-child(7){left:49%;animation-duration:8.5s;animation-delay:-5.4s}
+body.ny .ny-confetti i:nth-child(8){left:56%;animation-duration:6.2s;animation-delay:-2.1s}
+body.ny .ny-confetti i:nth-child(9){left:64%;animation-duration:7.6s;animation-delay:-4.9s}
+body.ny .ny-confetti i:nth-child(10){left:71%;animation-duration:8.9s;animation-delay:-1.6s}
+body.ny .ny-confetti i:nth-child(11){left:78%;animation-duration:6.8s;animation-delay:-3.3s}
+body.ny .ny-confetti i:nth-child(12){left:85%;animation-duration:8.1s;animation-delay:-5.8s}
+body.ny .ny-confetti i:nth-child(13){left:91%;animation-duration:7.3s;animation-delay:-0.5s}
+body.ny .ny-confetti i:nth-child(14){left:96%;animation-duration:6.6s;animation-delay:-4.0s}
+
+@keyframes ny-fall{
+  0%{
+    transform:translate3d(0,0,0) rotate(0deg);
+    opacity:0;
+  }
+  12%{
+    opacity:.8;
+  }
+  85%{
+    opacity:.75;
+  }
+  100%{
+    transform:translate3d(12px,92px,0) rotate(210deg);
+    opacity:0;
+  }
+}
+
+body.ny header{
+  background:linear-gradient(180deg,#fcf8ee,var(--bg));
+  isolation:isolate;
+}
+
+body.ny header .rings{
+  opacity:1;
+}
+
+body.ny .tag:not(.oa):not(.type){
+  box-shadow:inset 0 0 0 1px rgba(217,185,106,.55);
+}
+
+body.ny .btn.primary{
+  border-color:#d9b96a;
+}
+
+body.ny .btn.primary:hover{
+  background:var(--accent-2);
+  border-color:#d9b96a;
+  box-shadow:0 6px 18px -10px rgba(138,100,32,.55);
+}
+
+body.ny .contact .btn.primary{
+  background:#fff;
+  color:var(--ink);
+  border-color:#d9b96a;
+}
+
+body.ny .contact .btn.primary:hover{
+  background:var(--soft);
+  color:var(--ink);
+  border-color:#d9b96a;
+  box-shadow:none;
+}
+
+@media (max-width:760px){
+  body.ny .ny-banner{
+    padding:12px 0;
+    text-align:left;
+  }
+  body.ny .ny-text{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:2px;
+  }
+  body.ny .ny-title{
+    font-size:19px;
+  }
+}
+
+@media (max-width:480px){
+  body.ny .ny-confetti i:nth-child(even){
+    display:none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  body.ny .ny-confetti i{
+    animation:none!important;
+  }
+}
+
+@media print{
+  body.ny{
+    background:#fff!important;
+  }
+  body.ny .ny-banner{
+    display:none!important;
+  }
+  body.ny header{
+    background:#fff!important;
+  }
+  body.ny .ny-confetti i{
+    animation:none!important;
+  }
+}

@@ -54,6 +54,7 @@ HEAD = f"""<!DOCTYPE html>
 <meta property="og:description" content="InSAR land subsidence, coastal inundation, burned area and landslide monitoring case studies.">
 <meta property="og:url" content="https://mohammadardha.ai.id/projects.html">
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/newyear.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://mohammadardha.ai.id/projects.html">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -66,8 +67,17 @@ HEAD = f"""<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <style>{CSS}</style>
 </head>
-<body>
+<body class="ny">
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="ny-banner" role="region" aria-label="New Year greeting">
+  <div class="wrap ny-inner">
+    <div class="ny-text">
+      <p class="ny-title">Happy New Year 2027</p>
+      <p class="ny-sub">Selamat Tahun Baru · may the data be clean and the year be bright.</p>
+    </div>
+    <div class="ny-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
 """
 
 # ---------- figures (schematic, hand-drawn SVG) ----------
