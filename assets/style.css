@@ -58,8 +58,8 @@
   .pubs{list-style:none;display:grid;gap:12px}
   .pub{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
   .pub .yr{font-family:Fraunces,serif;font-size:22px;font-weight:700;color:var(--accent);line-height:1.2}
-  .pub h2{font-size:16.5px;font-weight:600;line-height:1.4;margin-bottom:4px}
-  .pub h2 a{color:var(--ink)}
+  .pub h2,.pub h3{font-size:16.5px;font-weight:600;line-height:1.4;margin-bottom:4px}
+  .pub h2 a,.pub h3 a{color:var(--ink)}
   .pub .au{font-size:14.5px;color:var(--muted)}
   .pub .au b{color:var(--ink);font-weight:600}
   .pub .ve{font-size:14px;color:var(--muted);font-style:italic;margin-top:2px}
@@ -125,3 +125,12 @@
     a{color:#000;text-decoration:underline}
     .wrap{max-width:none;padding:0}
   }
+
+/* Menu HP: semua tautan terlihat, turun baris bila perlu */
+@media(max-width:760px){
+  html{scroll-padding-top:16px}
+  nav{position:static}
+  nav .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:4px;padding-top:12px;padding-bottom:10px}
+  nav ul{flex-wrap:wrap;gap:0 18px;overflow:visible;white-space:normal;padding:0;font-size:15px}
+  nav ul a{display:inline-block;padding:6px 0}
+}

@@ -200,3 +200,8 @@ body.ny .contact .btn.primary:hover{
     animation:none!important;
   }
 }
+
+/* HP: hiasan menimpa tulisan, jadi disembunyikan */
+@media (max-width:760px){
+  body.ny .ny-confetti{display:none}
+}
